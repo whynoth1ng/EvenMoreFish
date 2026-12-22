@@ -1,0 +1,59 @@
+id: Junk
+disabled: false
+weight: 5
+item:
+  material: white_concrete_powder
+format: <gradient:#B8B8B8:#808080>{name}</gradient>
+worth-multiplier: 0
+broadcast:
+  enabled: false
+  only-rods: false
+  range: -1
+catch-type: both
+sort-index: 1
+# Junk has no size.
+size:
+  minSize: -1
+  maxSize: -1
+requirements:
+  fishing-type: vanilla
+
+fish:
+  Rusty Bucket:
+    item:
+      material: BUCKET
+    displayname: Ржавое ведро
+  Rusty Spoon:
+    item:
+      material: IRON_SHOVEL
+    displayname: Ржавая ложка
+  Lost Fishing Rod:
+    item:
+      material: FISHING_ROD
+      displayname: <gradient:#B8B8B8:#808080>Потерянная удочка</gradient>
+    displayname: Потерянная удочка
+  Explorers Boat:
+    item:
+      displayname: <gradient:#B8B8B8:#808080>Лодка исследователя</gradient>
+      materials:
+      - OAK_BOAT
+      - SPRUCE_BOAT
+      - BIRCH_BOAT
+      - ACACIA_BOAT
+      - JUNGLE_BOAT
+      - DARK_OAK_BOAT
+      - MANGROVE_BOAT
+    displayname: Лодка исследователя
+  Old Fishers Hat:
+    item:
+      material: LEATHER_HELMET
+      dye-colour: '#888877'
+      displayname: <gradient:#B8B8B8:#808080>Шляпа старого рыбака</gradient>
+    displayname: Шляпа старого рыбака
+displayname: Хлам
+override-lore: <gradient:#B8B8B8:#808080>Хлам</gradient>
+lore-override:
+  - '<gradient:#B8B8B8:#808080>Рыболов — </gradient><#808080>{player}</#808080>'
+  - ''
+  - '{fish_lore}'
+  - '<gradient:#B8B8B8:#808080>Редкость — </gradient>{rarity}'

@@ -1,0 +1,86 @@
+# Configuration for the Main Menu GUI, shown when /emf gui is used.
+
+title: <gradient:#D3C7E1:#9F84BE>Рыбалка</gradient>
+layout:
+- '126515621'
+- 23     32
+- 4 t s h 4
+- 4  j b  4
+- 23     32
+- 1265x5621
+# This should be the most used filler item.
+filler: black_stained_glass_pane
+
+fish-toggle:
+  item:
+    material: tropical_fish
+    displayname: <gradient:#D3C7E1:#9F84BE>Особая рыба</gradient>
+    lore:
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Нажмите, чтобы включить</gradient>
+    - <gradient:#D3C7E1:#9F84BE>или выключить особый улов.</gradient>
+    - ''
+    - '<gradient:#D3C7E1:#C1B0D5>Сейчас — </gradient><#AF98C9>{toggle-status}</#AF98C9>'
+  character: t
+  click-action: fish-toggle
+
+open-shop:
+  item:
+    material: gold_ingot
+    displayname: <gradient:#D3C7E1:#9F84BE>Рыбная лавка</gradient>
+    lore:
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Продайте свой улов</gradient>
+    - <gradient:#D3C7E1:#9F84BE>и получите монеты.</gradient>
+    - ''
+  character: s
+  click-action: open-shop
+
+help-button:
+  item:
+    material: COMPASS
+    displayname: <gradient:#D3C7E1:#9F84BE>Справка</gradient>
+    lore:
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Посмотреть доступные</gradient>
+    - <gradient:#D3C7E1:#9F84BE>команды рыбалки.</gradient>
+    - ''
+  character: h
+  click-action: show-command-help
+
+open-baits:
+  item:
+    material: nautilus_shell
+    displayname: <gradient:#D3C7E1:#9F84BE>Наживки</gradient>
+    lore:
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Посмотреть все виды наживок.</gradient>
+    - ''
+  character: b
+  click-action: open-baits-menu
+
+open-journal:
+  item:
+    material: writable_book
+    displayname: <gradient:#D3C7E1:#9F84BE>Журнал улова</gradient>
+    lore:
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Здесь собраны все виды рыбы,</gradient>
+    - <gradient:#D3C7E1:#9F84BE>которые вы уже поймали.</gradient>
+    - ''
+  character: j
+  click-action: open-journal-menu
+
+exit:
+  item:
+    material: pufferfish
+    displayname: <gradient:#D3C7E1:#9F84BE>Выход</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Закрыть меню</gradient>
+  glowing: true
+  character: x
+  click-action: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

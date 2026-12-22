@@ -1,0 +1,51 @@
+# Default Void rarity. Requires void fishing to be enabled.
+id: Void
+disabled: false
+weight: 100
+item:
+  material: ender_eye
+format: <gradient:#C49AFF:#8045D9>{name}</gradient>
+worth-multiplier: 0.15
+broadcast:
+  enabled: false
+  only-rods: false
+  range: -1
+size:
+  minSize: 200
+  maxSize: 300
+requirements:
+  fishing-type: void
+
+fish:
+  Nebula Carp:
+    item:
+      glowing: true
+    displayname: Звёздный карп
+  Purpur Perch:
+    item:
+      material: popped_chorus_fruit
+    displayname: Пурпурный окунь
+  Ender Minnow:
+    item:
+      material: ender_pearl
+    displayname: Гольян Края
+  Purpur Pike:
+    item:
+      material: popped_chorus_fruit
+    displayname: Пурпурная щука
+  Shulkerfin:
+    item:
+      material: shulker_shell
+    displayname: Шалкеровый плавник
+  Shulker Shellfish:
+    item:
+      material: shulker_shell
+    displayname: Панцирный моллюск Края
+displayname: Из пустоты
+override-lore: <gradient:#C49AFF:#8045D9>Из пустоты</gradient>
+lore-override:
+  - '<gradient:#C49AFF:#8045D9>Рыболов — </gradient><#8045D9>{player}</#8045D9>'
+  - '<gradient:#C49AFF:#8045D9>Длина — </gradient><#8045D9>{length} см</#8045D9>'
+  - ''
+  - '{fish_lore}'
+  - '<gradient:#C49AFF:#8045D9>Редкость — </gradient>{rarity}'

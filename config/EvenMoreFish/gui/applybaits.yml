@@ -1,0 +1,25 @@
+# Configuration for the Main Menu GUI, shown when /emf applybaits is used.
+
+title: <gradient:#D3C7E1:#9F84BE>Выбор наживки</gradient>
+layout:
+- bbbbbbbbb
+- bbbbbbbbb
+- bbbbbbbbb
+- '    x    '
+filler: light_blue_stained_glass_pane
+# The character to use for the bait slots.
+bait-character: b
+
+exit:
+  item:
+    material: pufferfish
+    displayname: <gradient:#D3C7E1:#9F84BE>Выход</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Закрыть меню</gradient>
+  glowing: true
+  character: x
+  click-action: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

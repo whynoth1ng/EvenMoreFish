@@ -1,0 +1,15 @@
+id: stringyWorms
+disabled: false
+silent: false
+
+item:
+  material: STRING
+  displayname: <gradient:#D3C7E1:#9F84BE>Длинные черви</gradient>
+  glowing: true
+rarity-modifiers:
+  Common: "*2"
+  Legendary: "*2"
+catch-weight: 20
+application-weight: 40
+max-baits: 16
+format: <#B9A6D0>{name}</#B9A6D0>

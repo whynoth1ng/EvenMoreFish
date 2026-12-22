@@ -1,0 +1,98 @@
+id: Common
+disabled: false
+weight: 100
+item:
+  material: light_gray_concrete_powder
+format: <gradient:#B5E5C5:#72BE91>{name}</gradient>
+worth-multiplier: 0.1
+broadcast:
+  enabled: false
+  only-rods: false
+  range: -1
+catch-type: both
+sort-index: 2
+size:
+  minSize: 1
+  maxSize: 30
+requirements:
+  fishing-type: vanilla
+
+fish:
+  # Setting a fish to [] will make the item default to raw cod.
+  Cod:
+    displayname: Треска
+  Atlantic Cod:
+    requirements:
+      biome:
+      - COLD_OCEAN
+      - DEEP_COLD_OCEAN
+      - DEEP_LUKEWARM_OCEAN
+      - DEEP_OCEAN
+      - LUKEWARM_OCEAN
+      - OCEAN
+      - WARM_OCEAN
+    displayname: Атлантическая треска
+  Rockfish:
+    displayname: Морской окунь
+  Tuna:
+    displayname: Тунец
+  Mackerel:
+    displayname: Скумбрия
+  Spanish Mackerel:
+    item:
+      lore:
+      - <gradient:#B5E5C5:#72BE91>Привет из Испании!</gradient>
+    displayname: Испанская макрель
+  Salmon:
+    item:
+      material: SALMON
+    displayname: Лосось
+  Pufferfish:
+    item:
+      material: PUFFERFISH
+    effect: POISON:1:2
+    displayname: Иглобрюх
+  Tropical Fish:
+    item:
+      material: TROPICAL_FISH
+    displayname: Тропическая рыба
+  Red Mullet:
+    displayname: Барабулька
+  Anchovy:
+    displayname: Анчоус
+  Haddock:
+    displayname: Пикша
+  Bluefish:
+    displayname: Луфарь
+  Carp:
+    displayname: Карп
+  Silver Carp:
+    displayname: Белый толстолобик
+  Grass Carp:
+    displayname: Белый амур
+  Koi Carp:
+    displayname: Карп кои
+  Black Carp:
+    displayname: Чёрный амур
+  Lemon Shark:
+    displayname: Лимонная акула
+  Sea Snail:
+    item:
+      material: NAUTILUS_SHELL
+    displayname: Морская улитка
+  Eel:
+    displayname: Угорь
+  Tadpole:
+    displayname: Головастик
+  Seagull Feather:
+    item:
+      material: FEATHER
+    displayname: Перо чайки
+displayname: Обычная
+override-lore: <gradient:#B5E5C5:#72BE91>Обычная</gradient>
+lore-override:
+  - '<gradient:#B5E5C5:#72BE91>Рыболов — </gradient><#72BE91>{player}</#72BE91>'
+  - '<gradient:#B5E5C5:#72BE91>Длина — </gradient><#72BE91>{length} см</#72BE91>'
+  - ''
+  - '{fish_lore}'
+  - '<gradient:#B5E5C5:#72BE91>Редкость — </gradient>{rarity}'

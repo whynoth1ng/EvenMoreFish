@@ -1,0 +1,106 @@
+id: Epic
+disabled: false
+weight: 3
+item:
+  material: magenta_concrete_powder
+format: <gradient:#D3C7E1:#9F84BE>{name}</gradient>
+worth-multiplier: 0.15
+broadcast:
+  enabled: true
+  only-rods: false
+  range: -1
+catch-type: both
+sort-index: 4
+size:
+  minSize: 125
+  maxSize: 800
+requirements:
+  fishing-type: vanilla
+
+fish:
+  Glowing Jellyfish:
+    item:
+      head-64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWQwNzI3MzJkYjcwZmRhZjBiMmFhZTY3YmM0MTViZTE1MzAwYWIzMzZhMTRmMTk5YTRmNDEzMGRiNDM1NTFhMiJ9fX0=
+    displayname: Светящаяся медуза
+  Dolphin:
+    item:
+      head-64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGU5Njg4Yjk1MGQ4ODBiNTViN2FhMmNmY2Q3NmU1YTBmYTk0YWFjNmQxNmY3OGU4MzNmNzQ0M2VhMjlmZWQzIn19fQ==
+    displayname: Дельфин
+  Turtle:
+    item:
+      head-64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjEyYjU4Yzg0MWIzOTQ4NjNkYmNjNTRkZTFjMmFkMjY0OGFmOGYwM2U2NDg5ODhjMWY5Y2VmMGJjMjBlZTIzYyJ9fX0=
+    displayname: Черепаха
+  Anemone:
+    item:
+      multiple-head-64:
+      - eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2MzMGIzMDc4ZmFiYmRkZDAxNWJjYmI1OTU0Y2YyZmJhM2FmZDEzNjM0NmMwYzAwZTgwODIyZjlmNTc2NjNlOSJ9fX0=
+      - eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGQzZjI1NDRjYjk2MzY5MTBjMjVhM2E5Mzg4NDI5ZDY1NjY1YWVhZjgzMTQwMTY5Zjc3MTE2M2U3OGI4NTIxYyJ9fX0=
+    displayname: Актиния
+  Shiny Pickle:
+    item:
+      material: SEA_PICKLE
+      glowing: true
+    displayname: Сияющий морской огурец
+  Penguin:
+    item:
+      head-64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWVhNzU5Zjk3OWI5YjhlYTgzMWNhN2UyZDY2ZGYxNDgyOTNmMWE1MTQ3OTgzYjUyYzQ4ZWZlMmMzMTVlIn19fQ==
+    displayname: Пингвин
+  Axolotl:
+    item:
+      multiple-head-64:
+      - eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGViZjJiMTEzZjRhODEzNzBhMWNmOWQyNTA0ZTg3NTZiNjZkZWVmNzllOTQzMzE4N2RhNzc0Yjk2YzlmMzViYSJ9fX0=
+      - eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWU4YzcwZTZhNTYxNjFlY2RjNmI3NTY3NDA3MGZiMzA4NzE0YTJiMmI3MGUxZTZkNzZiYzkyMGNlNmNlN2RlNiJ9fX0=
+      - eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTQ2MWM0ZjJjYjFlZGE4ZTE0Y2Q1OWVmYjBiZjg5ZWEyMDc2ZjU0YTA4YjhiNmQwZGIwYmQwNzk3ZDk5YmVlOCJ9fX0=
+      - eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2E2NTM0YzMyYWI4NTYwMjg1NTg0NzgxMTVkOTA0ZDUyZjVmMTU0ZDgwZWNiOTAzYjg2NmIxOTA5OWEyNWU0NiJ9fX0=
+    displayname: Аксолотль
+  Rainbow Trout:
+    glowing: true
+    displayname: Радужная форель                                                                                                                                                                                                              # Spells "Rainbow Trout"
+  Crab:
+    item:
+      head-64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWQ2MjA2ZGZlMzRkMmVkYzM4MmI1NWI2MDU2ODI1ODRlOWQ4ZWVhMGFjMzVmN2M0NzM4ZGRlY2ZjZmQ5NTlmNyJ9fX0=
+    displayname: Краб
+  Hermit Crab:
+    item:
+      head-64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjU5NjY3ZjhlZjRhOGQwZjI3YTVmYzhmNDZiMmZiNDAwMzQyM2JjOTQ1ZGE0M2IwMzFlN2I2MzYxYzJkMmRmMiJ9fX0=
+    size:
+      minSize: 10
+      maxSize: 20
+    displayname: Рак-отшельник
+  Whale:
+    item:
+      head-64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2FmNzIyMTc5ODU0NmY4ZjllNzZhNmEzZWUzYjE3NjczNGU5ZDVmMTdkYmNiMDg1OTgxOTQxNzU4Njk4NjQzNiJ9fX0=
+    displayname: Кит
+  Clownfish:
+    item:
+      material: TROPICAL_FISH
+      lore:
+      - <gradient:#D3C7E1:#9F84BE>Почему рыбы не играют в теннис?</gradient>
+      - <gradient:#D3C7E1:#9F84BE>Боятся попасть в сетку!</gradient>
+    displayname: Рыба-клоун
+  Breaded Fish Fillet:
+    item:
+      material: BREAD
+    displayname: Рыбное филе в панировке
+  Coinfish:
+    item:
+      material: SUNFLOWER
+      lore:
+      - <gradient:#D3C7E1:#9F84BE>Подбросьте монетку и получите 50 $.</gradient>
+    requirements:
+      reward-type: MONEY
+    interact-event:
+    - MONEY:50
+    displayname: Рыба-монетка
+  Kelpfish:
+    item:
+      material: KELP
+    displayname: Рыба-водоросль
+displayname: Эпическая
+override-lore: <gradient:#D3C7E1:#9F84BE>Эпическая</gradient>
+lore-override:
+  - '<gradient:#D3C7E1:#9F84BE>Рыболов — </gradient><#9F84BE>{player}</#9F84BE>'
+  - '<gradient:#D3C7E1:#9F84BE>Длина — </gradient><#9F84BE>{length} см</#9F84BE>'
+  - ''
+  - '{fish_lore}'
+  - '<gradient:#D3C7E1:#9F84BE>Редкость — </gradient>{rarity}'

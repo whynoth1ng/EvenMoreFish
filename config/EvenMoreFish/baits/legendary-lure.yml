@@ -1,0 +1,14 @@
+id: legendaryLure
+disabled: false
+silent: false
+
+item:
+  material: GOLDEN_CARROT
+  displayname: <gradient:#D3C7E1:#9F84BE>Легендарная приманка</gradient>
+  glowing: true
+rarity-modifiers:
+  Legendary: "*2"
+catch-weight: 2
+application-weight: 40
+max-baits: 20
+format: <#B9A6D0>{name}</#B9A6D0>

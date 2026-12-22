@@ -1,0 +1,37 @@
+# The default weekend competition.
+# See _example.yml for all options.
+
+id: weekendCompetition
+disabled: false
+type: RANDOM
+random-selection:
+- LARGEST_FISH
+- MOST_FISH
+- LARGEST_TOTAL
+duration: 60
+minimum-players: 5
+days:
+  Saturday:
+  - 03:00
+  - 15:00
+  Sunday:
+  - 03:00
+  - 15:00
+bossbar-colour: PURPLE
+bossbar-prefix: '<gradient:#D3C7E1:#9F84BE>Рыбалка выходного дня</gradient> • '
+
+rewards:
+  '1':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 1-е место. Награда — 7500 опыта и 6 алмазов.</gradient>
+  - EXP:7500
+  - ITEM:DIAMOND,6
+  '2':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 2-е место. Награда — 5000 опыта и 4 алмаза.</gradient>
+  - EXP:5000
+  - ITEM:DIAMOND,4
+  '3':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 3-е место. Награда — 2500 опыта и 2 алмаза.</gradient>
+  - EXP:2500
+  - ITEM:DIAMOND,2
+  participation:
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Спасибо за участие! Призы получают трое лучших рыболовов.</gradient>

@@ -1,0 +1,109 @@
+# Configuration for the Journal GUI, shown after clicking the journal button in /emf gui, before selecting a rarity.
+
+title: <gradient:#D3C7E1:#9F84BE>Журнал улова</gradient>
+layout:
+- '232323232'
+- 3rrrrrrr3
+- 2rrrrrrr2
+- 3rrrrrrr3
+- 2rrrrrrr2
+- p323x323n
+filler: gray_stained_glass_pane
+# The character to use for rarity items
+rarity-character: r
+
+# How to sort the rarities. Valid options are: alphabetical, weight, index. (Default: index)
+sort-type: index
+
+# Whether to show the undiscovered-rarity config below when a rarity has not been discovered by the player.
+hide-undiscovered-rarity: false
+
+# How undiscovered rarities should look
+undiscovered-rarity:
+  item:
+    material: iron_bars
+    displayname: <gradient:#D3C7E1:#9F84BE>Неизвестная редкость</gradient>
+    lore:
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Поймайте рыбу этой редкости,</gradient>
+    - <gradient:#D3C7E1:#9F84BE>чтобы открыть категорию.</gradient>
+
+rarity-item:
+  item:
+    # This will be overwritten by the rarity's material.
+    material: cod
+    displayname: '<#B9A6D0>{rarity}</#B9A6D0>'
+    lore:
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Нажмите, чтобы посмотреть улов</gradient>
+
+exit:
+  item:
+    material: pufferfish
+    displayname: <gradient:#D3C7E1:#9F84BE>Выход</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Закрыть меню</gradient>
+  glowing: true
+  character: x
+  click-action: full-exit
+
+# Page Buttons
+next-page:
+  item:
+    material: paper
+    displayname: <gradient:#D3C7E1:#9F84BE>Следующая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на следующую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Следующая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на последней странице</gradient>
+  character: n
+  page-action: next
+
+last-page:
+  item:
+    material: arrow
+    displayname: <gradient:#D3C7E1:#9F84BE>Последняя страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на последнюю страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Последняя страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на последней странице</gradient>
+  character: l
+  page-action: last
+
+previous-page:
+  item:
+    material: paper
+    displayname: <gradient:#D3C7E1:#9F84BE>Предыдущая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на предыдущую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Предыдущая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на первой странице</gradient>
+  character: p
+  page-action: previous
+
+first-page:
+  item:
+    material: arrow
+    displayname: <gradient:#D3C7E1:#9F84BE>Первая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на первую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Первая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на первой странице</gradient>
+  character: f
+  page-action: first
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

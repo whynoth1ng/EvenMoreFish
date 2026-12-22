@@ -1,0 +1,33 @@
+# The default main competition
+# See _example.yml for all options.
+
+id: mainCompetition
+disabled: false
+type: LARGEST_FISH
+duration: 10
+minimum-players: 5
+times:
+- 00:00
+- 06:00
+- 12:00
+- 18:00
+blacklisted-days:
+- Sunday
+bossbar-colour: BLUE
+bossbar-prefix: '<gradient:#D3C7E1:#9F84BE>Рыбалка</gradient> • '
+
+rewards:
+  '1':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 1-е место. Награда — 5000 опыта и 3 алмаза.</gradient>
+  - EXP:5000
+  - ITEM:DIAMOND,3
+  '2':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 2-е место. Награда — 2500 опыта и 2 алмаза.</gradient>
+  - EXP:2500
+  - ITEM:DIAMOND,2
+  '3':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 3-е место. Награда — 1000 опыта и 1 алмаз.</gradient>
+  - EXP:1000
+  - ITEM:DIAMOND,1
+  participation:
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Спасибо за участие! Призы получают трое лучших рыболовов.</gradient>

@@ -1,0 +1,54 @@
+# Configuration for the confirmation Sell GUI, shown when /emf shop is used, after clicking a sell button.
+
+title: <gradient:#D3C7E1:#9F84BE>Подтверждение продажи</gradient>
+layout:
+- iiiiiiiii
+- iiiiiiiii
+- iiiiiiiii
+- '   s a   '
+filler: light_blue_stained_glass_pane
+# The character to use for the slots where players can place fish.
+deposit-character: i
+
+sell-item:
+  item:
+    material: GOLD_INGOT
+    displayname: <gradient:#D3C7E1:#9F84BE>Подтвердить продажу</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Рыбная лавка</gradient>
+    - ''
+    - <gradient:#D3C7E1:#C0AED4>Итого — </gradient><#AE97C8>{sell-price}</#AE97C8>
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>Вы продадите рыбу,</gradient>
+    - <gradient:#D3C7E1:#9F84BE>которую положили в лавку.</gradient>
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>ЛКМ — продать</gradient>
+    - <gradient:#D3C7E1:#9F84BE>ПКМ — отменить</gradient>
+  character: s
+  click-action:
+    left: sell-shop-confirm
+    right: full-exit
+
+sell-all-item:
+  item:
+    material: COD_BUCKET
+    displayname: <gradient:#D3C7E1:#9F84BE>Подтвердить продажу всего улова</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Инвентарь</gradient>
+    - ''
+    - <gradient:#D3C7E1:#C3B3D6>Итого — </gradient><#B09AC9>{sell-all-price}</#B09AC9>
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>После подтверждения</gradient>
+    - <gradient:#D3C7E1:#9F84BE>вся рыба из инвентаря</gradient>
+    - <gradient:#D3C7E1:#9F84BE>будет продана.</gradient>
+    - ''
+    - <gradient:#D3C7E1:#9F84BE>ЛКМ — продать</gradient>
+    - <gradient:#D3C7E1:#9F84BE>ПКМ — отменить</gradient>
+  character: a
+  click-action:
+    left: sell-inventory-confirm
+    right: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

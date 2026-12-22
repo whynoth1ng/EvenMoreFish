@@ -1,0 +1,17 @@
+id: infiniteBait
+disabled: false
+silent: false
+
+item:
+  material: ENDER_PEARL
+  displayname: <gradient:#D3C7E1:#9F84BE>Бесконечная наживка</gradient>
+  glowing: true
+rarity-modifiers:
+  Legendary: "*2"
+catch-weight: 1
+application-weight: 1
+max-baits: 1
+infinite: true
+# This will disable the bait-use message to be send to the player, this is useful for baits that are infinite. This can be used for every bait
+disable-use-alert: true
+format: <#B9A6D0>{name}</#B9A6D0>

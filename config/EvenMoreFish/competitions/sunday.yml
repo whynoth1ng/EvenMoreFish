@@ -1,0 +1,35 @@
+# The default sunday competition.
+# This is a special competition that only runs twice every sunday.
+# See _example.yml for all options.
+
+id: sundayCompetition
+disabled: false
+type: MOST_FISH
+duration: 45
+minimum-players: 5
+days:
+  Sunday:
+  - 00:00
+  - 12:00
+alerts:
+- 30:00
+- 15:00
+- 5:00
+bossbar-colour: RED
+bossbar-prefix: '<gradient:#D3C7E1:#9F84BE>Воскресная рыбалка</gradient> • '
+
+rewards:
+  '1':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 1-е место. Награда — 10000 опыта и 12 алмазов.</gradient>
+  - EXP:10000
+  - ITEM:DIAMOND,12
+  '2':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 2-е место. Награда — 5000 опыта и 8 алмазов.</gradient>
+  - EXP:5000
+  - ITEM:DIAMOND,8
+  '3':
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Поздравляем! Вы заняли 3-е место. Награда — 2500 опыта и 4 алмаза.</gradient>
+  - EXP:2500
+  - ITEM:DIAMOND,4
+  participation:
+  - MESSAGE:<gradient:#D3C7E1:#9F84BE>Спасибо за участие! Призы получают трое лучших рыболовов.</gradient>

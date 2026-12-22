@@ -1,0 +1,132 @@
+# Configuration for the Journal GUI, shown after clicking the journal button in /emf gui, after selecting a rarity.
+
+title: <gradient:#D3C7E1:#9F84BE>Журнал улова</gradient>
+layout:
+- '    a    '
+- ' fffffff '
+- ' fffffff '
+- ' fffffff '
+- ' fffffff '
+- p   x   n
+filler: gray_stained_glass_pane
+# The character to use for fish items
+fish-character: f
+
+# How to sort the fish. Valid options are: alphabetical, weight, index. (Default: alphabetical)
+sort-type: alphabetical
+
+# Whether to show the undiscovered-fish config below when a fish has not been caught by the player.
+hide-undiscovered-fish: false
+
+# The message to display when a fish has no data.
+# This does not support formatting.
+unknown-message: <gradient:#D3C7E1:#9F84BE>Нет данных</gradient>
+
+# How undiscovered fish should look
+undiscovered-fish:
+  item:
+    material: iron_bars
+    displayname: <gradient:#D3C7E1:#9F84BE>Неизвестная рыба</gradient>
+  lore:
+  - ''
+  - <gradient:#D3C7E1:#9F84BE>Поймайте эту рыбу,</gradient>
+  - <gradient:#D3C7E1:#9F84BE>чтобы открыть запись.</gradient>
+
+# How caught fish should look. Changing the material will not work, as it always uses the fish item as a base
+fish-item:
+  item:
+    displayname: <#B9A6D0>{fishname}</#B9A6D0>
+    lore:
+    - ''
+    - '<gradient:#D3C7E1:#C2B1D5>Поймано — </gradient><#B39ECC>{times-caught}</#B39ECC><gradient:#A58BC2:#9F84BE> шт.</gradient>'
+    - '<gradient:#D3C7E1:#B8A5CF>Наибольшая длина — </gradient><#AD96C8>{largest-size}</#AD96C8><gradient:#A288C0:#9F84BE> см</gradient>'
+    - '<gradient:#D3C7E1:#B9A6D0>Наименьшая длина — </gradient><#AD97C8>{smallest-size}</#AD97C8><gradient:#A288C0:#9F84BE> см</gradient>'
+    - '<gradient:#D3C7E1:#B9A6D0>Дата открытия — </gradient><#AB94C6>{discover-date}</#AB94C6>'
+    - ''
+    - '<gradient:#D3C7E1:#B49FCC>Первооткрыватель — </gradient><#A990C4>{discoverer}</#A990C4>'
+    - '<gradient:#D3C7E1:#B8A4CF>Максимум на сервере — </gradient><#AD96C7>{server-largest}</#AD96C7><gradient:#A287C0:#9F84BE> см</gradient>'
+    - '<gradient:#D3C7E1:#B9A6D0>Минимум на сервере — </gradient><#AD96C8>{server-smallest}</#AD96C8><gradient:#A287C0:#9F84BE> см</gradient>'
+    - '<gradient:#D3C7E1:#BAA6D0>Всего на сервере — </gradient><#AE98C8>{server-caught}</#AE98C8><gradient:#A389C1:#9F84BE> шт.</gradient>'
+
+rarity-item:
+  item:
+    displayname: <#B9A6D0>{rarityname}</#B9A6D0>
+
+info:
+  item:
+    material: book
+    displayname: <gradient:#D3C7E1:#9F84BE>О журнале</gradient>
+    lore:
+    - <gradient:#D3C7E1:#B09AC9>Ваш улов в категории «</gradient><#A890C4>{rarity}</#A890C4><gradient:#A186BF:#9F84BE>».</gradient>
+  character: a
+
+exit:
+  item:
+    material: pufferfish
+    displayname: <gradient:#D3C7E1:#9F84BE>Назад</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вернуться в меню</gradient>
+  glowing: true
+  character: x
+  click-action: open-journal-menu
+
+# Page Buttons
+next-page:
+  item:
+    material: paper
+    displayname: <gradient:#D3C7E1:#9F84BE>Следующая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на следующую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Следующая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на последней странице</gradient>
+  character: n
+  page-action: next
+
+last-page:
+  item:
+    material: arrow
+    displayname: <gradient:#D3C7E1:#9F84BE>Последняя страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на последнюю страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Последняя страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на последней странице</gradient>
+  character: l
+  page-action: last
+
+previous-page:
+  item:
+    material: paper
+    displayname: <gradient:#D3C7E1:#9F84BE>Предыдущая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на предыдущую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Предыдущая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на первой странице</gradient>
+  character: p
+  page-action: previous
+
+first-page:
+  item:
+    material: arrow
+    displayname: <gradient:#D3C7E1:#9F84BE>Первая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на первую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Первая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на первой странице</gradient>
+  character: f
+  page-action: first
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

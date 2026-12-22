@@ -1,0 +1,351 @@
+# EMF's messages are formatted with MiniMessage.
+# For help with the MiniMessage format, see the Adventure Docs: https://docs.papermc.io/adventure/minimessage/format/
+
+# Valid Message Tags
+# -s - The message will not be sent. Setting the message to "" has the same effect.
+# [noPrefix] - The message will not have a prefix.
+
+# The prefix shown in player-facing messages. Keeping the space in is recommended.
+prefix-regular: ''
+# The prefix shown in admin commands.
+prefix-admin: ''
+# The prefix shown when errors occur e.g. no permission to run a command.
+prefix-error: ''
+
+# Sent to players when they catch a fish with a length.
+fish-caught: <#D0C2DF>{player}</#D0C2DF><gradient:#CBBDDC:#BFADD4> ловит рыбу «</gradient><#BCA9D1>{fish}</#BCA9D1><gradient:#B8A4CF:#B5A0CD>» • </gradient><#B09BCA>{rarity}</#B09BCA><#AB93C6> • </#AB93C6><#A68CC2>{length}</#A68CC2><gradient:#A187BF:#9F84BE> см</gradient>
+# Sent to players when they catch a fish without a length.
+lengthless-fish-caught: <#CEC1DE>{player}</#CEC1DE><gradient:#C8B9DA:#B8A4CF> ловит рыбу «</gradient><#B39ECB>{fish}</#B39ECB><gradient:#AE97C8:#AA92C5>» • </gradient><#A48AC1>{rarity}</#A48AC1>
+# Sent to players when they hunt a fish with a length.
+fish-hunted: <gradient:#D3C7E1:#C7B7D9>Добыча игрока </gradient><#C2B2D6>{player}</#C2B2D6><#BDABD2> — </#BDABD2><#B9A6D0>{fish}</#B9A6D0><#B5A0CD> • </#B5A0CD><#B099C9>{rarity}</#B099C9><#AA93C6> • </#AA93C6><#A58CC2>{length}</#A58CC2><gradient:#A186BF:#9F84BE> см</gradient>
+# Sent to players when they hunt a fish without a length.
+lengthless-fish-hunted: <gradient:#D3C7E1:#C3B2D6>Добыча игрока </gradient><#BDAAD2>{player}</#BDAAD2><#B6A1CD> — </#B6A1CD><#B09ACA>{fish}</#B09ACA><#AA93C6> • </#AA93C6><#A38AC1>{rarity}</#A38AC1>
+
+# Sent to a player when they don't have permission to execute a command.
+no-permission: <red>У вас нет прав на эту команду.</red>
+
+# Sent when a competition starts.
+contest-start: <gradient:#D3C7E1:#AD96C7>Началось соревнование «</gradient><#A78EC3>{type}</#A78EC3><gradient:#A186BF:#9F84BE>»!</gradient>
+# Sent when a competition ends.
+contest-end: <gradient:#D3C7E1:#9F84BE>Соревнование по рыбалке завершено.</gradient>
+# Sent when a player joins while a competition is active.
+contest-join: <gradient:#D3C7E1:#B9A6D0>Сейчас идёт соревнование «</gradient><#B5A1CD>{type}</#B5A1CD><gradient:#B29CCB:#9F84BE>». Присоединяйтесь!</gradient>
+
+# Sent when a new player takes the #1 spot in a competition.
+new-first: '<#CDC0DD>{player}</#CDC0DD><gradient:#C6B6D8:#9F84BE> выходит на первое место!</gradient>'
+# Should this message appear in chat (false) or above the exp bar (true)
+action-bar-message: true
+# What competition types should the action bar be used for? (recommended: MOST_FISH)
+action-bar-types:
+- MOST_FISH
+
+# What should replace the {type} variable for each competition type?
+competition-types:
+  # MOST_FISH
+  most: <gradient:#D3C7E1:#9F84BE>Самый большой улов</gradient>
+  # LARGEST_FISH
+  largest: <gradient:#D3C7E1:#9F84BE>Самая длинная рыба</gradient>
+  # LARGEST_TOTAL_FISH
+  largest-total: <gradient:#D3C7E1:#9F84BE>Наибольшая общая длина улова</gradient>
+  # SHORTEST_FISH
+  shortest: <gradient:#D3C7E1:#9F84BE>Самая короткая рыба</gradient>
+  # SHORTEST_TOTAL_FISH
+  shortest-total: <gradient:#D3C7E1:#9F84BE>Наименьшая общая длина улова</gradient>
+  # SPECIFIC_FISH
+  specific: '<#D0C3DF>{fish}</#D0C3DF><#C9BBDB> • </#C9BBDB><#C2B1D5>{rarity}</#C2B1D5><gradient:#BCA9D1:#AF99C9> • Цель — </gradient><#A991C5>{amount}</#A991C5><gradient:#A389C1:#9F84BE> шт.</gradient>'
+  # SPECIFIC_RARITY
+  specific-rarity: '<gradient:#D3C7E1:#C7B8D9>Редкость «</gradient><#C1B0D5>{rarity}</#C1B0D5><gradient:#BCA9D1:#AF98C8>» • Цель — </gradient><#A991C5>{amount}</#A991C5><gradient:#A389C1:#9F84BE> шт.</gradient>'
+
+# Segments shown in the bossbar when competitions run
+bossbar:
+  # {prefix} is defined inside the competition files.
+  # {time-formatted} is the remaining time, formatted using the values under the "duration" key.
+  # {remaining} is defined below
+  layout: '<#CEC0DE>{prefix}</#CEC0DE><#C0AED4>{remaining}</#C0AED4><#B7A3CE> </#B7A3CE><#AA92C6>{time-formatted}</#AA92C6>'
+  # For translating the "left" at the end e.g. "5s left" -> "5s kvar"
+  remaining: <gradient:#D3C7E1:#9F84BE>Осталось</gradient>
+
+# Formatting for time duration.
+duration:
+  day: <#C4B4D7>{day}</#C4B4D7><gradient:#AE97C8:#9F84BE> д.</gradient>
+  hour: <#C3B2D6>{hour}</#C3B2D6><gradient:#AC95C7:#9F84BE> ч.</gradient>
+  minute: <#C4B3D7>{minute}</#C4B3D7><gradient:#B09ACA:#9F84BE> мин.</gradient>
+  second: <#C4B3D7>{second}</#C4B3D7><gradient:#B09ACA:#9F84BE> сек.</gradient>
+
+# This is the format of the lore given to fish when they're caught.
+# {custom-lore} is specified in the fish configs under the lore: section, if the fish has a lore, the lore's lines will
+# replace the {fish_lore}, however if it's empty the line will be removed. DO NOT ADD ANYTHING OTHER THAN THIS VARIABLE
+# TO THAT LINE.
+fish-lore:
+- '{fisherman_lore}'
+- '{length_lore}'
+- ''
+- '{fish_lore}'
+- <gradient:#D3C7E1:#B6A2CE>Редкость — </gradient><#A991C5>{rarity}</#A991C5>
+fisherman-lore:
+- <gradient:#D3C7E1:#B7A4CE>Рыболов — </gradient><#AA92C5>{player}</#AA92C5>
+length-lore:
+- <gradient:#D3C7E1:#BFADD3>Длина — </gradient><#B29CCB>{length}</#B29CCB><gradient:#A58BC2:#9F84BE> см</gradient>
+leaderboard:
+  largest-fish: <#D3C7E1>№</#D3C7E1><#CEC0DE>{position}</#CEC0DE><#C8B8D9> • </#C8B8D9><#C2B2D6>{player}</#C2B2D6><#BDABD2> • </#BDABD2><#B9A6D0>{fish}</#B9A6D0><#B5A1CD> (</#B5A1CD><#B09BCA>{rarity}</#B09BCA><gradient:#AC95C7:#A991C5>) • </gradient><#A58CC2>{length}</#A58CC2><gradient:#A186BF:#9F84BE> см</gradient>
+  largest-total: <#D3C7E1>№</#D3C7E1><#CBBCDC>{position}</#CBBCDC><#C1B0D5> • </#C1B0D5><#B9A6D0>{player}</#B9A6D0><#B19BCA> • </#B19BCA><#A990C4>{amount}</#A990C4><gradient:#A288C0:#9F84BE> см</gradient>
+  most-fish: <#D3C7E1>№</#D3C7E1><#CBBDDC>{position}</#CBBDDC><#C2B1D5> • </#C2B1D5><#BAA6D0>{player}</#BAA6D0><#B29CCB> • </#B29CCB><#AA92C5>{amount}</#AA92C5><gradient:#A38AC1:#9F84BE> шт.</gradient>
+  shortest-fish: <#D3C7E1>№</#D3C7E1><#CEC0DE>{position}</#CEC0DE><#C8B8D9> • </#C8B8D9><#C2B2D6>{player}</#C2B2D6><#BDABD2> • </#BDABD2><#B9A6D0>{fish}</#B9A6D0><#B5A1CD> (</#B5A1CD><#B09BCA>{rarity}</#B09BCA><gradient:#AC95C7:#A991C5>) • </gradient><#A58CC2>{length}</#A58CC2><gradient:#A186BF:#9F84BE> см</gradient>
+  shortest-total: <#D3C7E1>№</#D3C7E1><#CBBCDC>{position}</#CBBCDC><#C1B0D5> • </#C1B0D5><#B9A6D0>{player}</#B9A6D0><#B19BCA> • </#B19BCA><#A990C4>{amount}</#A990C4><gradient:#A288C0:#9F84BE> см</gradient>
+
+  # Sent when a competition only has a single winner, in place of the leaderboard.
+  single-winner: <#D0C3DF>{player}</#D0C3DF><gradient:#CBBDDC:#B39ECB> побеждает в соревновании «</gradient><#B099C9>{type}</#B099C9><gradient:#AC95C7:#9F84BE>». Поздравляем!</gradient>
+  # This shows the number of players currently in the competition, set to "" to disable.
+  total-players: <gradient:#D3C7E1:#AB93C6>Участников в таблице лидеров — </gradient><#A58CC2>{amount}</#A58CC2><#9F84BE>.</#9F84BE>
+  # The number of positions shown in the leaderboard - can't be less than 1.
+  leaderboard-count: 5
+  # Sent to players when nobody got a record during a competition
+  no-winners: <gradient:#D3C7E1:#9F84BE>Никто не поймал рыбу. Победителей нет.</gradient>
+  # When an individual player didn't get a record
+  no-record: <gradient:#D3C7E1:#9F84BE>Вы пока ничего не поймали.</gradient>
+
+# Sent when an admin tries to start a competition where the type doesn't exist.
+invalid-type: <red>Неизвестный тип соревнования. <click:open_url:'https://evenmorefish.github.io/EvenMoreFish/docs/features/competitions/types'><u>Посмотреть доступные типы</u></click></red>
+# Sent to all online players when not enough players are on to start a competition
+not-enough-players: <red>Для начала соревнования на сервере слишком мало игроков.</red>
+# Sent to all players at specific times to show the remaining time left
+# {time_formatted} shows the time (e.g. 5m left, 10m 30s left)
+# {time_raw} is the amount of seconds remaining
+time-alert: <gradient:#D3C7E1:#BFADD3>До конца соревнования «</gradient><#BBA8D1>{type}</#BBA8D1><gradient:#B8A4CF:#AF98C9>» осталось </gradient><#A78EC3>{time_formatted}</#A78EC3><#9F84BE>.</#9F84BE>
+
+# The message sent to players when they've sold their fish in the /emf shop
+fish-sale: <gradient:#D3C7E1:#C1B0D5>Вы продали улов (</gradient><#BCA9D1>{amount}</#BCA9D1><gradient:#B7A3CE:#AE97C8> шт.) за </gradient><#A68DC3>{sell-price}</#A68DC3><#9F84BE>.</#9F84BE>
+# The message sent to players when they attempt to sell and there are no sellable fish
+no-sellable-fish: <red>У вас нет рыбы для продажи.</red>
+
+# Help messages
+# General help (/emf help) - Commands locked behind permissions will not show for players.
+help-format: '<#CABCDB>{command}</#CABCDB><#BDABD2> — </#BDABD2><#AC95C7>{description}</#AC95C7>'
+
+help-general:
+  title: '<gradient:#D3C7E1:#9F84BE><bold>Рыбалка</bold> • Команды</gradient>'
+  top: '<gradient:#D3C7E1:#9F84BE>Показать таблицу лидеров соревнования</gradient>'
+  help: '<gradient:#D3C7E1:#9F84BE>Показать эту справку</gradient>'
+  shop: '<gradient:#D3C7E1:#9F84BE>Открыть рыбную лавку</gradient>'
+  toggle: '<gradient:#D3C7E1:#9F84BE>Настроить рыбалку и уведомления</gradient>'
+  gui: '<gradient:#D3C7E1:#9F84BE>Открыть меню рыбалки</gradient>'
+  admin: '<gradient:#D3C7E1:#9F84BE>Показать команды администратора</gradient>'
+  sellall: '<gradient:#D3C7E1:#9F84BE>Продать всю рыбу из инвентаря</gradient>'
+  next: '<gradient:#D3C7E1:#9F84BE>Узнать время следующего соревнования</gradient>'
+  applybaits: '<gradient:#D3C7E1:#9F84BE>Насадить наживку на удочку</gradient>'
+  journal: '<gradient:#D3C7E1:#9F84BE>Открыть журнал улова и статистику</gradient>'
+
+help-list:
+  fish: '<gradient:#D3C7E1:#9F84BE>Показать рыбу выбранной редкости</gradient>'
+  rarities: '<gradient:#D3C7E1:#9F84BE>Показать все категории редкости</gradient>'
+
+# Competition help (/emf admin competition help)
+help-competition:
+  start: '<gradient:#D3C7E1:#9F84BE>Начать соревнование из конфигурации</gradient>'
+  end: '<gradient:#D3C7E1:#9F84BE>Завершить текущее соревнование</gradient>'
+  test: '<gradient:#D3C7E1:#9F84BE>Запустить пробное соревнование выбранного типа</gradient>'
+  extend: '<gradient:#D3C7E1:#9F84BE>Продлить соревнование на указанное время</gradient>'
+
+# Admin help (/emf admin help)
+help-admin:
+  bait: '<gradient:#D3C7E1:#9F84BE>Выдать игроку наживку</gradient>'
+  competition: '<gradient:#D3C7E1:#9F84BE>Начать или завершить соревнование</gradient>'
+  clearbaits: '<gradient:#D3C7E1:#9F84BE>Снять с удочки все наживки</gradient>'
+  fish: '<gradient:#D3C7E1:#9F84BE>Выдать игроку рыбу</gradient>'
+  nbt-rod: '<gradient:#D3C7E1:#9F84BE>Выдать удочку с меткой NBT для особой рыбалки</gradient>'
+  custom-rod: '<gradient:#D3C7E1:#9F84BE>Выдать игроку особую удочку</gradient>'
+  reload: '<gradient:#D3C7E1:#9F84BE>Перезагрузить настройки рыбалки</gradient>'
+  migrate: '<gradient:#D3C7E1:#9F84BE>Перенести базу данных с версии 2 на версию 3</gradient>'
+  addons: '<gradient:#D3C7E1:#9F84BE>Показать все дополнения</gradient>'
+  version: '<gradient:#D3C7E1:#9F84BE>Показать сведения о плагине</gradient>'
+  rawitem: '<gradient:#D3C7E1:#9F84BE>Показать данные NBT предмета в основной руке</gradient>'
+  database: '<gradient:#D3C7E1:#9F84BE>Управлять базой данных рыбалки</gradient>'
+
+# Shown when the %emf_competition_place_player_*% placeholder requests a position in the leaderboard that doesn't exist
+no-player-in-place: <gradient:#D3C7E1:#9F84BE>Поймайте рыбу, чтобы занять это место</gradient>
+# Shown when the %emf_competition_place_fish_*% placeholder requests a position in the leaderboard that doesn't exist
+no-fish-in-place: <gradient:#D3C7E1:#9F84BE>Поймайте рыбу, чтобы занять это место</gradient>
+# Shown when the %emf_competition_place_size_*% placeholder requests a position in the leaderboard that doesn't exist
+no-size-in-place: <gradient:#D3C7E1:#9F84BE>Поймайте рыбу, чтобы занять это место</gradient>
+# Shown when the %emf_competition_place_player_*% placeholder is used when there's no competition running
+no-competition-running: <red>Сейчас нет активных соревнований.</red>
+# Shown when the %emf_competition_place_fish_*% placeholder is used when there's no competition running
+no-competition-running-fish: <gradient:#D3C7E1:#9F84BE>Сейчас нет активных соревнований.</gradient>
+# Shown when the %emf_competition_place_size_*% placeholder is used when there's no competition running
+no-competition-running-size: <gradient:#D3C7E1:#9F84BE>Сейчас нет активных соревнований.</gradient>
+# Shown in %emf_competition_time_left% when there are no scheduled competitions.
+no-competitions-scheduled: <gradient:#D3C7E1:#9F84BE>Соревнования пока не запланированы.</gradient>
+
+# Broadcasted to all players when a competition is extended.
+competition-time-extended: <gradient:#D3C7E1:#AF99C9>Соревнование продлено на </gradient><#A78FC4>{duration}</#A78FC4><#9F84BE>.</#9F84BE>
+
+# How should %emf_custom_fishing_status% be formatted?
+custom-fishing-enabled: <gradient:#D3C7E1:#9F84BE>Включено</gradient>
+custom-fishing-disabled: <gradient:#D3C7E1:#9F84BE>Выключено</gradient>
+
+# How should the %emf_competition_place_fish_*% placeholder be formatted when the fish has length?
+emf-competition-fish-format: <#CFC1DE>{fish}</#CFC1DE><#C7B7D9> • </#C7B7D9><#BDABD2>{rarity}</#BDABD2><#B49FCC> • </#B49FCC><#AA93C6>{length}</#AA93C6><gradient:#A288C0:#9F84BE> см</gradient>
+# How should the %emf_competition_place_fish_*% placeholder be formatted when the fish has no length?
+emf-lengthless-fish-format: <#CBBDDC>{fish}</#CBBDDC><#BCAAD2> • </#BCAAD2><#AA93C6>{rarity}</#AA93C6>
+# How should %emf_competition_place_fish_*% be formatted during MOST/SPECIFIC_FISH competitions?
+emf-most-fish-format: <gradient:#D3C7E1:#C2B1D5>Улов — </gradient><#B5A0CD>{amount}</#B5A0CD><gradient:#A88FC4:#9F84BE> шт.</gradient>
+# What should be displayed for %emf_competition_place_size_*% during the MOST_FISH competition?
+emf-size-during-most-fish: <gradient:#D3C7E1:#9F84BE>Нет данных</gradient>
+# How the %emf_competition_time_left% placeholder should be formatted.
+emf-time-remaining:
+  # When there is not an active competition.
+  inactive: '<gradient:#D3C7E1:#BCA9D1>До следующего соревнования — </gradient><#B9A6D0>{days}</#B9A6D0><gradient:#B6A2CE:#B49FCC> д. </gradient><#B09ACA>{hours}</#B09ACA><gradient:#AD96C7:#AB93C6> ч. </gradient><#A68EC3>{minutes}</#A68EC3><gradient:#A288C0:#9F84BE> мин.</gradient>'
+  # When there is an active competition.
+  active: '<gradient:#D3C7E1:#B09AC9>До конца соревнования — </gradient><#A78EC3>{time-left}</#A78EC3>'
+
+# Sent when a player tries to apply too many types of baits to a fishing rod, set in the general section of baits.yml
+max-baits-reached: <red>На удочке нет места для нового вида наживки.</red>
+# Not to be confused with the above, this is sent when the maximum of a specific bait is reached. Define this in baits.yml using "max-baits".
+max-bait-reached: <red>На удочке уже максимум наживок «{bait}».</red>
+# Sent when a player catches a bait from fishing
+bait-catch: <#CDBFDD>{player}</#CDBFDD><gradient:#C6B6D8:#AC95C7> ловит наживку «</gradient><#A78EC3>{bait}</#A78EC3><gradient:#A186BF:#9F84BE>»!</gradient>
+# Sent when a bait is applied and a fish is caught.
+bait-use: <gradient:#D3C7E1:#AA92C5>Вы израсходовали одну наживку «</gradient><#A58CC2>{bait}</#A58CC2><gradient:#A086BF:#9F84BE>».</gradient>
+# Sent when someone tries to use a bait in creative
+bait-survival-limited: <red>Насаживать наживку можно только в режиме выживания или приключения.</red>
+# Sent when someone tries to merge a baited rod into an unbaited rod
+bait-rod-protection: <red>Удочка с наживкой защищена. Для починки положите её в первый слот.</red>
+# Sent when someone tries to apply a bait to a fishing rod they cannot use to fish
+bait-invalid-rod: <red>На эту удочку нельзя насадить наживку.</red>
+# Sent when a bait is purchased from the menu.
+bait-purchased: <gradient:#D3C7E1:#C1B0D5>Вы купили наживку «</gradient><#BEABD3>{bait}</#BEABD3><gradient:#BAA7D0:#B8A4CF>» (</gradient><#B49ECC>{amount}</#B49ECC><gradient:#AF99C9:#A78EC3> шт.) за </gradient><#A389C1>{price}</#A389C1><#9F84BE>.</#9F84BE>
+# Sent when a player attempts to purchase a bait, asking them to confirm.
+bait-confirm-purchase: <gradient:#D3C7E1:#9F84BE>Нажмите ещё раз в течение 5 секунд, чтобы подтвердить покупку.</gradient>
+# Sent when a player attempts to purchase a bait they cannot afford.
+bait-cannot-afford: <red>Недостаточно средств. Для покупки нужно {price}.</red>
+# Sent when a player attempts to purchase a bait that is not for sale.
+bait-not-for-sale: <red>Эта наживка не продаётся.</red>
+
+toggle:
+  fishing:
+    no-permission: <red>Вы не можете менять режим рыбалки.</red>
+    off: <gradient:#D3C7E1:#9F84BE>Теперь вам будет попадаться только обычный улов.</gradient>
+    on: <gradient:#D3C7E1:#9F84BE>Теперь вы можете ловить особую рыбу.</gradient>
+  bossbar:
+    no-permission: <red>Вы не можете настроить отображение полосы соревнования.</red>
+    off: <gradient:#D3C7E1:#9F84BE>Полоса соревнования скрыта.</gradient>
+    on: <gradient:#D3C7E1:#9F84BE>Полоса соревнования видна.</gradient>
+  catch-message:
+    no-permission: <red>Вы не можете менять настройки сообщений об улове.</red>
+    off: <gradient:#D3C7E1:#9F84BE>Сообщения об улове выключены.</gradient>
+    on: <gradient:#D3C7E1:#9F84BE>Сообщения об улове включены.</gradient>
+
+admin:
+  # Opens an /emf shop for another player
+  open-fish-shop: <gradient:#D3C7E1:#C6B6D8>Для игрока </gradient><#C0AFD4>{player}</#C0AFD4><gradient:#BAA7D0:#9F84BE> открыта рыбная лавка.</gradient>
+  # When a fish is given to a player
+  given-player-fish: <gradient:#D3C7E1:#CABCDB>Игроку </gradient><#C3B3D6>{player}</#C3B3D6><gradient:#BDAAD2:#AB93C6> выдан улов «</gradient><#A68DC2>{fish}</#A68DC2><gradient:#A086BF:#9F84BE>».</gradient>
+  # When a bait is given to a player
+  given-player-bait: <gradient:#D3C7E1:#CBBDDC>Игроку </gradient><#C5B5D8>{player}</#C5B5D8><gradient:#BFADD4:#AA92C5> выдана наживка «</gradient><#A58CC2>{bait}</#A58CC2><gradient:#A086BF:#9F84BE>».</gradient>
+  # When an admin runs /emf admin bait without a bait name.
+  no-bait-specified: <red>Укажите название наживки.</red>
+  # When the admin tries the command /emf admin clearbaits whe not holding a fishing rod.
+  must-be-holding-rod: <red>Возьмите удочку в руку.</red>
+  # When /emf admin clearbaits command is run.
+  all-baits-cleared: <gradient:#D3C7E1:#B19BCA>С удочки сняты все наживки (</gradient><#AB94C6>{amount}</#AB94C6><gradient:#A58CC2:#9F84BE> шт.).</gradient>
+  # /emf admin clearbaits is run, but there are no baits on the rod.
+  no-baits-on-rod: <red>На удочке нет наживки.</red>
+
+  # When economy is disabled for the plugin
+  economy-disabled: <red>Торговля рыбой отключена.</red>
+
+  # When the specified player can't be found .
+  player-not-found: <red>Игрок {player} не найден.</red>
+  # When the specified number is not a number.
+  number-format-error: <red>«{amount}» не является числом.</red>
+  # When the specified number in item quantity is too large.
+  number-range-error: <red>Введите число от 1 до 64. Указано {amount}.</red>
+  # When a command cannot be run from the console.
+  cannot-run-on-console: <red>Эту команду можно выполнить только в игре.</red>
+
+  # Sent when a competition is already running when using /emf admin competition start
+  competition-already-running: <red>Соревнование уже идёт.</red>
+  # When an invalid competition type is provided
+  competition-type-invalid: <red>Неизвестный тип соревнования. <click:open_url:'https://evenmorefish.github.io/EvenMoreFish/docs/features/competitions/types'><u>Посмотреть доступные типы</u></click></red>
+  # When an invalid competition id is provided
+  competition-id-invalid: <red>Соревнование с таким идентификатором не найдено.</red>
+
+  # When the command /emf admin custom-rod is run.
+  custom-rod-given: <gradient:#D3C7E1:#CABCDB>Игроку </gradient><#C4B3D7>{player}</#C4B3D7><gradient:#BDABD2:#9F84BE> выдана особая удочка.</gradient>
+
+  # When there's a modrinth update available, don't translate the URL otherwise it won't direct to the correct page.
+  update-available: '<gradient:#D3C7E1:#9F84BE>Доступно обновление EvenMoreFish. <click:open_url:''https://modrinth.com/plugin/evenmorefish/versions?l=paper''><u>Открыть список версий</u></click></gradient>'
+  # When the plugin is reloaded
+  reload: <gradient:#D3C7E1:#9F84BE>Настройки рыбалки перезагружены.</gradient>
+  # When checking a list of registered addons. The actual list is added to the end of this message.
+  list-addons: '<gradient:#D3C7E1:#BDABD2>Дополнения (</gradient><#B09AC9>{addon-type}</#B09AC9><gradient:#A389C1:#9F84BE>) —</gradient>'
+
+# When an invalid rarity is provided for a command.
+  list-reward-types: <gradient:#D3C7E1:#9F84BE>Виды наград —</gradient>
+  nbt-not-required: <red>Для рыбалки не нужна специальная удочка с меткой NBT.</red>
+rarity-invalid: <red>Неизвестная категория редкости.</red>
+
+# When the player can't access the Fishing Journal
+journal-disabled: <red>Журнал улова недоступен. Для него нужна база данных.</red>
+
+# Reward messages
+reward:
+  catch-up: <gradient:#D3C7E1:#9F84BE>Пока вас не было, вам начислили награды. Выдаём их сейчас.</gradient>
+
+# Bait messages
+bait:
+  # How the lore should look ({baits} is a multi-line variable)
+  rod-lore:
+  - ''
+  - <gradient:#D3C7E1:#C6B6D8>Наживки • </gradient><#BAA7D0>{current_baits}</#BAA7D0><#AF98C9>/</#AF98C9><#A68DC3>{max_baits}</#A68DC3>
+  - ''
+  - '{baits}'
+  - ''
+  bait-lore:
+  - ''
+  - <gradient:#D3C7E1:#9F84BE>Повышает шанс поймать рыбу</gradient>
+  - '{boosts}'
+  - '{lore}'
+  - ''
+  - <gradient:#D3C7E1:#9F84BE>Перетащите наживку на удочку.</gradient>
+  - <gradient:#D3C7E1:#9F84BE>Зажмите Shift, чтобы насадить все сразу.</gradient>
+  - ''
+  baits: <#D2C5E0>• </#D2C5E0><#C6B6D8>{bait}</#C6B6D8><#B9A6D0> × </#B9A6D0><#A991C5>{amount}</#A991C5>
+
+  # These are listed in the {boosts} variable above in bait-lore
+  # boost-rarity/rarities: shown when the bait only impacts 1 rarity or when it impacts multiple rarities.
+  # boost-fish: shown when the bait impacts some fish individually.
+  boosts-rarity: <gradient:#D3C7E1:#9F84BE>• Одна категория редкости</gradient>
+  boosts-rarities: <gradient:#D3C7E1:#AD96C7>• Категорий редкости — </gradient><#A58CC2>{amount}</#A58CC2>
+  boosts-fish: <gradient:#D3C7E1:#B29CCB>• Видов рыбы — </gradient><#A78FC4>{amount}</#A78FC4>
+
+  # This is added to the lore in place of a bait if show-unused-slots is enabled in the general section.
+  unused-slot: <gradient:#D3C7E1:#9F84BE>• Свободное место</gradient>
+
+exploits:
+  afk-fishing:
+    # When AFK Fishing is detected. This is sent on the final fish before the limit.
+    detected: <red>Здесь рыба больше не клюёт. Переместите поплавок хотя бы на {range} бл.</red>
+    # When AFK Fishing is blocked.
+    blocked: <red>Здесь рыба больше не клюёт. Переместите поплавок хотя бы на {range} бл.</red>
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 15
+no-permission-fishing: <red>У вас нет прав на рыбалку.</red>
+fish-sale-failed: <red>Не удалось продать рыбу. Попробуйте позже.</red>
+worth-gui-name: <gradient:#D3C7E1:#9F84BE>Рыбная лавка</gradient>
+confirm-sell-all-gui-name: <gradient:#D3C7E1:#9F84BE>Подтвердить продажу всего улова</gradient>
+confirm-gui-name: <gradient:#D3C7E1:#9F84BE>Подтвердить продажу</gradient>
+error-gui-name: <red>Нет рыбы для продажи</red>
+error-sell-all-gui-name: <red>В инвентаре нет рыбы для продажи</red>
+sell-all-name: <gradient:#D3C7E1:#9F84BE>Продать всё</gradient>
+sell-gui-name: <gradient:#D3C7E1:#9F84BE>Продать</gradient>
+error-gui-lore:
+- <red>Положите рыбу в окно лавки.</red>
+error-sell-all-gui-lore:
+- <red>Сначала поймайте рыбу.</red>
+sell-gui-lore:
+- <gradient:#D3C7E1:#9F84BE>Продать рыбу из окна лавки</gradient>
+sell-all-lore:
+- <gradient:#D3C7E1:#9F84BE>Продать рыбу из инвентаря</gradient>

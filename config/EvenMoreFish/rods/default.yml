@@ -1,0 +1,11 @@
+id: default
+disabled: false
+allowed-rarities: ALL
+item:
+  material: FISHING_ROD
+  displayname: <gradient:#D3C7E1:#9F84BE>Удочка рыболова</gradient>
+  glowing: true
+  lore:
+  - ''
+  - <gradient:#D3C7E1:#9F84BE>С этой удочкой можно поймать</gradient>
+  - <gradient:#D3C7E1:#9F84BE>особую рыбу.</gradient>

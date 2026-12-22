@@ -1,0 +1,91 @@
+# Configuration for the Baits GUI, shown after clicking the baits button in /emf gui.
+
+title: <gradient:#D3C7E1:#9F84BE>Наживки</gradient>
+layout:
+- '  23232  '
+- 23 4 4 32
+- 4 bbbbb 4
+- 23 4 4 32
+- p 23x32 n
+filler: black_stained_glass_pane
+# The character to use for the bait items.
+bait-character: b
+
+# How to sort the baits. Valid options are: alphabetical, index. (Default: alphabetical)
+sort-type: alphabetical
+
+# The lore to use when a bait can be purchased.
+# Supported variables: {quantity}, {price}, {bait}
+purchase-lore:
+- <gradient:#D3C7E1:#CABCDB>Купить «</gradient><#C6B6D8>{bait}</#C6B6D8><gradient:#C2B1D5:#BFADD4>» (</gradient><#B8A5CF>{quantity}</#B8A5CF><gradient:#B29CCA:#A88FC4> шт.) за </gradient><#A389C0>{price}</#A389C0>
+
+exit:
+  item:
+    material: pufferfish
+    displayname: <gradient:#D3C7E1:#9F84BE>Назад</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вернуться в меню</gradient>
+  glowing: true
+  character: x
+  click-action: open-main-menu
+
+# Page Buttons
+next-page:
+  item:
+    material: paper
+    displayname: <gradient:#D3C7E1:#9F84BE>Следующая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на следующую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Следующая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на последней странице</gradient>
+  character: n
+  page-action: next
+
+last-page:
+  item:
+    material: arrow
+    displayname: <gradient:#D3C7E1:#9F84BE>Последняя страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на последнюю страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Последняя страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на последней странице</gradient>
+  character: l
+  page-action: last
+
+previous-page:
+  item:
+    material: paper
+    displayname: <gradient:#D3C7E1:#9F84BE>Предыдущая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на предыдущую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Предыдущая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на первой странице</gradient>
+  character: p
+  page-action: previous
+
+first-page:
+  item:
+    material: arrow
+    displayname: <gradient:#D3C7E1:#9F84BE>Первая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Перейти на первую страницу</gradient>
+  fallback-item:
+    material: barrier
+    displayname: <gradient:#D3C7E1:#9F84BE>Первая страница</gradient>
+    lore:
+    - <gradient:#D3C7E1:#9F84BE>Вы на первой странице</gradient>
+  character: f
+  page-action: first
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

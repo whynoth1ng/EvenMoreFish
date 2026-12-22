@@ -1,0 +1,13 @@
+id: epicElixir
+disabled: false
+silent: false
+
+item:
+  material: HONEY_BOTTLE
+  displayname: <gradient:#D3C7E1:#9F84BE>Эпический эликсир</gradient>
+  glowing: true
+application-weight: 7
+rarity-modifiers:
+  Epic: "*2"
+max-baits: 64
+format: <#B9A6D0>{name}</#B9A6D0>
