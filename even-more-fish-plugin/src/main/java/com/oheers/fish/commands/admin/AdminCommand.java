@@ -48,6 +48,7 @@ public class AdminCommand {
 
     public static final HelpMessage HELP_MESSAGE = HelpMessage.helpMessage(MainConfig.getInstance().getAdminSubCommandName())
         .setDefaultRequirement(AdminPerms.ADMIN)
+        .addEntry("top", () -> EMFSingleMessage.fromString("Голограммы рыбалки — /emf admin top"))
         .addEntry("fish", ConfigMessage.HELP_ADMIN_FISH::getMessage)
         .addEntry("custom-rod", ConfigMessage.HELP_ADMIN_CUSTOMROD::getMessage)
         .addEntry("bait", ConfigMessage.HELP_ADMIN_BAIT::getMessage)
@@ -79,6 +80,7 @@ public class AdminCommand {
                 return 1;
             })
             .then(database())
+            .then(EvenMoreFish.getInstance().getTopBoards().command())
             .then(fish())
             .then(randomFish())
             .then(list())

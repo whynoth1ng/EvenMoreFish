@@ -26,6 +26,7 @@ import com.oheers.fish.database.data.manager.DataManager;
 import com.oheers.fish.database.model.user.UserReport;
 import com.oheers.fish.events.McMMOTreasureEvent;
 import com.oheers.fish.fishing.items.FishManager;
+import com.oheers.fish.tops.TopBoards;
 import com.oheers.fish.fishing.exploits.AFKFishingTracker;
 import com.oheers.fish.fishing.rods.RodManager;
 import com.oheers.fish.messages.ConfigMessage;
@@ -77,6 +78,11 @@ public class EvenMoreFish extends EMFPlugin {
     private DependencyManager dependencyManager;
     private ConfigurationManager configurationManager;
     private PluginDataManager pluginDataManager;
+    private final TopBoards topBoards = new TopBoards(this);
+
+    public TopBoards getTopBoards() {
+        return topBoards;
+    }
     private IntegrationManager integrationManager;
     private EventManager eventManager;
     private MetricsManager metricsManager;
@@ -178,12 +184,14 @@ public class EvenMoreFish extends EMFPlugin {
 
         // Attempt to resume a competition if the temporary file exists.
         CompetitionManager.getInstance().resumeFromFile();
+        topBoards.start();
 
         getLogger().info(() -> "EvenMoreFish by Oheers : Enabled");
     }
 
     @Override
     public void onDisable() {
+        topBoards.stop();
         // Do this first.
         CompetitionManager.getInstance().getAutoRunner().stop();
         if (afkTrackerCleanupTask != null) {
@@ -247,6 +255,7 @@ public class EvenMoreFish extends EMFPlugin {
         FishManager.getInstance().reload();
         BaitManager.getInstance().reload();
         RodManager.getInstance().reload();
+        topBoards.refresh();
 
         HandlerList.unregisterAll(McMMOTreasureEvent.getInstance());
 
@@ -357,7 +366,6 @@ public class EvenMoreFish extends EMFPlugin {
         final int quantity = sold.getQuantity();
         final float length = fish.getLength();
         final double finalValue = sold.getFinalValue();
-        final double rawValue = sold.getValue();
 
         // Resolve the user row, insert sale data, and update cached report
         // state on the single FIFO database worker.
@@ -386,7 +394,7 @@ public class EvenMoreFish extends EMFPlugin {
                 return;
             }
             report.incrementFishSold(quantity);
-            report.incrementMoneyEarned(rawValue);
+            report.incrementMoneyEarned(finalValue);
 
             userReportDataManager.update(uuid.toString(), report);
         });

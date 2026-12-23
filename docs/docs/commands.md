@@ -30,6 +30,10 @@ The main command (`/emf`) can have custom aliases configured in `MainConfig`.
 |-----------------------------------------|-------------------------------------|------------------------------------|----------------------------------------|
 | `/emf admin`                            | None                                | `emf.admin`                        | Shows admin command help               |
 | `/emf admin fish`                       | `<rarity> <fish> [amount] [target]` | `emf.admin`                        | Gives a specific fish to a player      |
+| `/emf admin top` | None | `emf.admin` | Показать координаты постоянных рейтингов |
+| `/emf admin top set` | `caught`, `record` или `money` | `emf.admin` | Создать или перенести голограмму на позицию игрока |
+| `/emf admin top remove` | `caught`, `record` или `money` | `emf.admin` | Убрать голограмму, сохранив статистику |
+| `/emf admin top refresh` | None | `emf.admin` | Обновить показания вручную |
 | `/emf admin list fish`                  | `<rarity>`                          | `emf.admin`                        | Lists fish in a rarity                 |
 | `/emf admin list rarities`              | None                                | `emf.admin`                        | Lists all rarities                     |
 | `/emf admin list requirementTypes`      | None                                | `emf.admin`                        | Lists requirement types                |
@@ -55,3 +59,15 @@ The main command (`/emf`) can have custom aliases configured in `MainConfig`.
 | `/emf admin database migrate-to-latest` | None                                | `emf.admin.debug.database.migrate` | Forces migration to latest DB version  |
 | `/emf admin database reset`             | None                                | `emf.admin.debug.database.reset`   | Resets EMF DB data after reconfirming within 30 seconds |
 
+
+### Постоянные рейтинги на Purpur
+
+Включите `database.enabled` в `plugins/EvenMoreFish/config.yml` и перезапустите сервер. Для новой базы подойдёт SQLite. Если база уже есть, сохраните её тип и префикс таблиц. Уловы и продажи до начала учёта восстановить по инвентарям нельзя.
+
+Встаньте по очереди в трёх местах и выполните по одной команде в каждом. Центр таблицы окажется на 1,8 блока выше ног игрока.
+
+- `/emf admin top set caught` показывает общее количество пойманных рыб с повторами.
+- `/emf admin top set record` показывает самую длинную рыбу каждого игрока, её название и длину в сантиметрах.
+- `/emf admin top set money` показывает суммарный заработок от продажи рыбы по статистике EMF.
+
+В таблицу попадают до десяти игроков с положительным результатом. Одинаковые показатели упорядочены по UUID. Таблицы независимы от турниров, обновляются каждые 30 секунд при 20 TPS и хранят координаты в `plugins/EvenMoreFish/tops.yml`. Повторный `set` переносит таблицу. Для проверки поймайте и продайте рыбу через EMF, выполните `/emf admin top refresh`, затем проверьте позиции после перезапуска.

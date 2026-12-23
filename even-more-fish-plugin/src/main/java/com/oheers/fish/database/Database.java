@@ -1,6 +1,7 @@
 package com.oheers.fish.database;
 
 import com.oheers.fish.EvenMoreFish;
+import com.oheers.fish.tops.FishingTop;
 import com.oheers.fish.api.annotations.NeedsTesting;
 import com.oheers.fish.api.annotations.TestType;
 import com.oheers.fish.api.fishing.items.IFish;
@@ -117,6 +118,10 @@ public class Database implements DatabaseAPI {
         this.userSalesTable = tablePrefix + "users_sales";
         this.sqlDialect = DatabaseSqlDialectFactory.create(connectionFactory.getType());
         this.jdbi = createJdbi();
+    }
+
+    public List<FishingTop.Row> loadTop(FishingTop top) {
+        return top.load(jdbi, usersTable);
     }
 
     public Jdbi getJdbi() {
