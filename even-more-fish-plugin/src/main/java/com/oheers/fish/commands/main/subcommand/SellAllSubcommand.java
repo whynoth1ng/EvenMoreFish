@@ -10,7 +10,7 @@ import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSele
 import org.jspecify.annotations.Nullable;
 import uk.firedev.daisylib.command.CommandUtils;
 import com.oheers.fish.permissions.AdminPerms;
-import com.oheers.fish.permissions.UserPerms;
+
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
@@ -29,7 +29,7 @@ public class SellAllSubcommand implements EMFCommand {
 
     public ArgumentBuilder<CommandSourceStack, ?> get() {
         return Commands.literal(name)
-            .requires(stack -> stack.getSender().hasPermission(UserPerms.SELL_ALL))
+            .requires(stack -> stack.getSender().hasPermission(AdminPerms.ADMIN))
             .executes(ctx -> {
                 Player player = CommandUtils.requirePlayer(ctx);
                 execute(player, player, null);

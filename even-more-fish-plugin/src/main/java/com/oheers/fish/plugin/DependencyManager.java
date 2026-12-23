@@ -12,6 +12,7 @@ import com.oheers.fish.database.DatabaseUtil;
 import com.oheers.fish.economy.GriefPreventionEconomyType;
 import com.oheers.fish.economy.PlayerPointsEconomyType;
 import com.oheers.fish.economy.VaultEconomyType;
+import com.oheers.fish.economy.LobbyCoins;
 import com.oheers.fish.events.AuraSkillsFishingEvent;
 import com.oheers.fish.events.DeprecatedEventListener;
 import com.oheers.fish.events.McMMOTreasureEvent;
@@ -23,6 +24,7 @@ import com.oheers.fish.gui.guis.SellGui;
 import com.oheers.fish.messages.ConfigMessage;
 import com.oheers.fish.messages.EMFListMessage;
 import com.oheers.fish.messages.EMFSingleMessage;
+import com.oheers.fish.permissions.AdminPerms;
 import com.oheers.fish.placeholders.PlaceholderReceiver;
 import com.oheers.fish.utils.HeadDBIntegration;
 import de.themoep.inventorygui.InventoryGui;
@@ -93,6 +95,17 @@ public class DependencyManager implements Listener {
         this.usingAuraSkills = pm.isPluginEnabled("AuraSkills");
         this.usingExcellentEconomy = pm.isPluginEnabled("ExcellentEconomy");
 
+        var lobby = pm.getPlugin("WhyLandLobby");
+        if (lobby != null) {
+            try {
+                var coins = new LobbyCoins(lobby);
+                if (coins.register()) {
+                    plugin.getLogger().info("WhyLandLobby coins selected. Ready: " + coins.isAvailable());
+                }
+            } catch (NoSuchMethodException e) {
+                plugin.getLogger().warning("Update WhyLandLobby to enable coins. Missing " + e.getMessage());
+            }
+        }
         loadVaultEconomy();
         loadPlayerPointsEconomy();
         loadGriefPreventionEconomy();
@@ -212,6 +225,10 @@ public class DependencyManager implements Listener {
 
         // The shop action should just open the shop menu
         GlobalConfigActions.register("open-shop", (configGui, inventoryGui, click) -> {
+            if (!click.getWhoClicked().hasPermission(AdminPerms.ADMIN)) {
+                click.getWhoClicked().sendMessage("Продать улов можно у рыбака.");
+                return true;
+            }
             doRescue(configGui, inventoryGui);
             new SellGui((Player) click.getWhoClicked(), SellGui.SellState.NORMAL, null).open();
             return true;

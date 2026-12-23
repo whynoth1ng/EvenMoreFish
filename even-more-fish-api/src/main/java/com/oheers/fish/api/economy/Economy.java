@@ -31,7 +31,8 @@ public class Economy {
     private final List<EconomyType> relevantTypes;
 
     private Economy(@NonNull Collection<EconomyType> types) {
-        this.relevantTypes = new ArrayList<>(types);
+        this.relevantTypes = new ArrayList<>();
+        setEconomyTypes(types);
     }
 
     /**
@@ -74,6 +75,13 @@ public class Economy {
 
     public void setEconomyTypes(@NonNull Collection<EconomyType> types) {
         relevantTypes.clear();
+        // Select before checking availability: never redirect a failed sale to another currency.
+        for (var type : types) {
+            if (type.isExclusive()) {
+                relevantTypes.add(type);
+                return;
+            }
+        }
         relevantTypes.addAll(types);
     }
 
@@ -143,6 +151,7 @@ public class Economy {
     }
 
     public boolean has(@NonNull OfflinePlayer player, double amount) {
+        if (relevantTypes.stream().anyMatch(type -> type.isExclusive() && !type.isAvailable())) return false;
         return relevantTypes.stream()
             .filter(EconomyType::isAvailable)
             .allMatch(type -> type.has(player, amount));
@@ -175,7 +184,9 @@ public class Economy {
     public boolean registerEconomyType(@NonNull EconomyType economyType) {
         boolean registered = EMFRegistry.ECONOMY_TYPE.register(economyType);
         if (registered) {
-            relevantTypes.add(economyType);
+            var updated = new ArrayList<>(relevantTypes);
+            updated.add(economyType);
+            setEconomyTypes(updated);
         }
         return registered;
     }

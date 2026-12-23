@@ -17,8 +17,8 @@ The main command (`/emf`) can have custom aliases configured in `MainConfig`.
 | `/emf gui`        | None                                 | `emf.gui`                              | Opens the main menu GUI                |
 | `/emf help`       | None                                 | `emf.help`                             | Shows command help                     |
 | `/emf top`        | None                                 | `emf.top`                              | Shows competition leaderboard          |
-| `/emf shop`       | `[target]`                           | `emf.shop` (or `emf.admin` for target) | Opens fish selling GUI                 |
-| `/emf sellall`    | None                                 | `emf.sellall`                          | Sells all fish in inventory            |
+| `/emf shop`       | `[target]`                           | `emf.admin` | Opens fish selling GUI                 |
+| `/emf sellall`    | None                                 | `emf.admin`                          | Sells all fish in inventory            |
 | `/emf applybaits` | None                                 | `emf.applybaits`                       | Opens bait application GUI             |
 | `/emf journal`    | `[rarity]`                           | `emf.journal`                          | Opens fish collection journal          |
 

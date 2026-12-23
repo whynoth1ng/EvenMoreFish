@@ -30,8 +30,8 @@ open-shop:
     displayname: <gradient:#D3C7E1:#9F84BE>Рыбная лавка</gradient>
     lore:
     - ''
-    - <gradient:#D3C7E1:#9F84BE>Продайте свой улов</gradient>
-    - <gradient:#D3C7E1:#9F84BE>и получите монеты.</gradient>
+    - <gradient:#D3C7E1:#9F84BE>Для продажи улова</gradient>
+    - <gradient:#D3C7E1:#9F84BE>обратитесь к рыбаку.</gradient>
     - ''
   character: s
   click-action: open-shop

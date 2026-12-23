@@ -6,7 +6,7 @@ import com.oheers.fish.gui.guis.SellGui;
 import com.oheers.fish.messages.ConfigMessage;
 import com.oheers.fish.messages.abstracted.EMFMessage;
 import com.oheers.fish.permissions.AdminPerms;
-import com.oheers.fish.permissions.UserPerms;
+
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
@@ -30,7 +30,7 @@ public class ShopSubcommand {
 
     public ArgumentBuilder<CommandSourceStack, ?> get() {
         return Commands.literal(name)
-            .requires(stack -> stack.getSender().hasPermission(UserPerms.SHOP))
+            .requires(stack -> stack.getSender().hasPermission(AdminPerms.ADMIN))
             .executes(ctx -> {
                 Player player = CommandUtils.requirePlayer(ctx);
                 execute(player, player);

@@ -19,6 +19,7 @@ import com.oheers.fish.messages.EMFListMessage;
 import com.oheers.fish.messages.EMFSingleMessage;
 import com.oheers.fish.messages.abstracted.EMFMessage;
 import com.oheers.fish.selling.WorthNBT;
+import com.oheers.fish.selling.Prices;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -347,6 +348,10 @@ public class Fish implements IFish {
 
     @Override
     public double getSetWorth() {
+        var range = Prices.find(rarity.getId());
+        if (range != null) {
+            return range.price(Double.parseDouble(Float.toString(getLength())), getMinSize(), getMaxSize());
+        }
         Double worth = FishUtils.parseDoubleOrRange(section.getString("set-worth"));
         return worth == null ? rarity.getSetWorth() : worth;
     }

@@ -9,7 +9,7 @@ import java.util.UUID;
 public enum FishingTop {
     CAUGHT("num_fish_caught", "Лучшие рыбаки", "рыб"),
     RECORD("largest_length", "Рекордные уловы", "см"),
-    MONEY("money_earned", "Заработок на рыбалке", "$");
+    MONEY("money_earned", "Заработок на рыбалке", "монет");
 
     public record Row(UUID player, double score, String fish) {}
 

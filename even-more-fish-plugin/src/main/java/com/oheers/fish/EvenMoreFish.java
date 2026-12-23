@@ -27,6 +27,7 @@ import com.oheers.fish.database.model.user.UserReport;
 import com.oheers.fish.events.McMMOTreasureEvent;
 import com.oheers.fish.fishing.items.FishManager;
 import com.oheers.fish.tops.TopBoards;
+import com.oheers.fish.selling.Prices;
 import com.oheers.fish.fishing.exploits.AFKFishingTracker;
 import com.oheers.fish.fishing.rods.RodManager;
 import com.oheers.fish.messages.ConfigMessage;
@@ -137,11 +138,14 @@ public class EvenMoreFish extends EMFPlugin {
         this.configurationManager = new ConfigurationManager(this);
         this.configurationManager.loadConfigurations(); //need to test, order may be important
 
+        if (!Prices.reload(this)) throw new IllegalStateException("Cannot load prices.yml");
+
         // Load external deps
         this.dependencyManager.checkDependencies(); // need to test, order may be important, if it is, we introduce multiple stages with events
 
         this.integrationManager = new IntegrationManager(this);
         this.integrationManager.loadAddons();
+        Economy.getInstance().setEconomyTypes(EMFRegistry.ECONOMY_TYPE.getRegistry().values());
 
         this.pluginDataManager = new PluginDataManager(this);
 
@@ -249,6 +253,10 @@ public class EvenMoreFish extends EMFPlugin {
     public void reload(@Nullable CommandSender sender) {
         terminateGuis();
 
+        if (!Prices.reload(this)) {
+            if (sender != null) sender.sendMessage("Ошибка в prices.yml. Сохранены предыдущие цены.");
+            return;
+        }
         this.configurationManager.reloadConfigurations();
         AFKFishingTracker.clearAll();
 

@@ -49,6 +49,9 @@ public interface EconomyType extends RegistryItem {
 
     boolean isAvailable();
 
+    /** Use this provider alone, including while its backing store is unavailable. */
+    default boolean isExclusive() { return false; }
+
     default boolean register() {
         return EMFRegistry.ECONOMY_TYPE.register(this);
     }

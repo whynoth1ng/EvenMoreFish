@@ -128,6 +128,7 @@ bukkit {
         "PlaceholderAPI",
         "RedProtect",
         "Vault",
+        "WhyLandLobby",
         "WorldGuard",
         "ExcellentEconomy",
         // VanishChecker dependencies.
